@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import ReactPaginate from "react-paginate";
 
 import fetchMovies from "../../services/movieService";
@@ -9,7 +9,8 @@ import MovieGrid from "../MovieGrid/MovieGrid";
 import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import MovieModal from "../MovieModal/MovieModal";
-import type { Movie, FetchMoviesResponse } from "../../types/movie";
+import type { Movie } from "../../types/movie";
+import type { FetchMoviesResponse } from "../../services/movieService";
 import css from "./App.module.css";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
     queryKey: ["movies", query, page],
     queryFn: () => fetchMovies({ query, page }),
     enabled: !!query,
+    placeholderData: keepPreviousData,
   });
 
   // const movies = data?.results ?? [];
